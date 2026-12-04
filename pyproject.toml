@@ -15,7 +15,6 @@ dynamic = ["version"]
 # date but we do not test them so no guarantee of having them all correct. If
 # you find any incorrect lower bounds, let us know or propose a fix.
 dependencies = [
-    "pbr>=6.0.0", # Apache-2.0
     "requests>=2.14.2", # Apache-2.0
     "python-dateutil>=2.7.0", # BSD
     "stevedore>=1.29.0", # Apache-2.0
@@ -72,13 +71,30 @@ dell = "sushy.oem.dell.resources.system.system:get_extension"
 
 [project.entry-points."sushy.resources.task.oems"]
 dell = "sushy.oem.dell.resources.taskservice.task:get_extension"
-baremetal = "ironicclient.osc.plugin"
 
 [tool.setuptools.packages.find]
 include = ["sushy*"]
 
 [tool.doc8]
 ignore = ["D001"]
+
+[tool.mypy]
+python_version = "3.11"
+show_column_numbers = true
+show_error_context = true
+follow_imports = "normal"
+warn_redundant_casts = true
+warn_unused_configs = true
+warn_unused_ignores = true
+strict_equality = true
+disable_error_code = ["import-untyped"]
+exclude = "(?x)(doc | releasenotes | tools)"
+
+[[tool.mypy.overrides]]
+module = [
+    "sushy.tests.*",
+]
+ignore_errors = true
 
 [tool.ruff]
 line-length = 79
